@@ -1,0 +1,186 @@
+<mvc:View controllerName="com.ibs.docinfoextraction.controller.DetailPage"
+    xmlns="sap.uxap" xmlns:c="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m"
+	xmlns:f="sap.f" xmlns:v="sap.ui.table" xmlns:form="sap.ui.layout.form" 
+	xmlns:core="sap.ui.core" xmlns:layout="sap.ui.layout" xmlns:semantic="sap.f.semantic"
+	xmlns:commons="sap.suite.ui.commons" xmlns:html="http://www.w3.org/1999/xhtml" 	
+	xmlns:customData="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:u="sap.ui.unified"  xmlns:p="sap.ui.table"  xmlns:q="sap.ui.table">
+       <semantic:SemanticPage 	id="mySemanticPage" headerPinnable="true" toggleHeaderOnTitleClick="true"
+		preserveHeaderStateOnScroll="false" titleAreaShrinkRatio="1:1.6:1.6" showFooter="true">
+   		<semantic:titleHeading>
+			<m:Title text="Invoice Details" />
+		</semantic:titleHeading>
+
+		<semantic:headerContent>
+  			<m:FlexBox wrap="Wrap" fitContainer="true" alignItems="Stretch">
+				
+                <m:VBox justifyContent="Center" class="sapUiLargeMarginEnd">
+					<m:Link text="Vendor Document No.:"/>
+					<m:Input value="{path:'HeaderDetails>/VendorDocNo', formatter:'.formatter.getDataNullValue'}"
+						id="five"/>
+				</m:VBox>
+                <m:VBox justifyContent="Center" class="sapUiLargeMarginEnd">
+					<m:Link text="Gross Amount:"/>
+					<m:Input value="{path:'HeaderDetails>/GrossAmount',formatter:'.formatter.formatterAmount'}" id="two" />
+				</m:VBox>
+				<m:VBox justifyContent="Center" class="sapUiLargeMarginEnd" >
+					<m:Link text="Currency:"/>
+					<m:Input value="{HeaderDetails>/Currency}" id="seven" />
+				</m:VBox>
+				<m:VBox justifyContent="Center" class="sapUiLargeMarginEnd" >
+					<m:Link text="BuyerName:"/>
+					<m:Input value="{HeaderDetails>/Name}"/>
+				</m:VBox>
+				<m:VBox justifyContent="Center" class="sapUiLargeMarginEnd" >
+					<m:Link text="InvoiceDate:"/>
+					<m:Input value="{HeaderDetails>/InvoiceDate}" />
+				</m:VBox>
+				
+            </m:FlexBox>
+		</semantic:headerContent>
+
+		<semantic:titleCustomTextActions>
+            <m:Button text="Cancel" id="onclose" press="OnClosePdf" visible="false"/>
+	   	    <m:Button text="Save" press="OnSave" type="Emphasized" id="onSave" visible="false"></m:Button>
+            <m:Button text="Cancel" press="onCancel" type="Emphasized" id="cancel" visible="false"></m:Button>
+        </semantic:titleCustomTextActions>
+
+    	<semantic:content>
+    		<m:VBox>
+		  		<v:Table rows="{headerLineItems>/results}" id="tablerowvisible"  ariaLabelledBy="title"
+               		selectionMode="None" paste="onPaste" rowSelectionChange="RowSelector">
+					<v:extension>
+						<m:OverflowToolbar style="Clear">
+							<m:Title id="title" text="Products"/>
+						</m:OverflowToolbar>
+					</v:extension>
+					<v:columns>
+						<!-- <v:Column width="16rem">
+							<m:Label text="Vendor Document No." />
+							<v:template>
+								<m:Input value="{path:'headerLineItems>VendorDocNoItem', formatter:'.formatter.getDataNullValue'}" wrapping="true" />
+							</v:template>
+						</v:Column> -->
+						<v:Column width="16rem">
+							<m:Label text="Item Description" />
+							<v:template>
+								<m:Input value="{path:'headerLineItems>Description', formatter:'.formatter.getDataNullValue'}" wrapping="true" />
+							</v:template>
+						</v:Column>
+						<v:Column width="8rem" hAlign="End">
+							<m:Label text="PO Number" />
+							<v:template>
+								<m:Input value="{path:'headerLineItems>PONumber',formatter:'.formatter.formatterAmount'}" wrapping="true"/>
+							</v:template>
+						</v:Column>
+						<v:Column width="8rem" hAlign="End">
+							<m:Label text="PO Item" />
+							<v:template>
+								<m:Input value="{path:'headerLineItems>POItem',formatter:'.formatter.formatterAmount'}" wrapping="true"/>
+							</v:template>
+						</v:Column>
+						<v:Column width="9rem">
+							<m:Label text="Quantity" />
+							<v:template>
+								<m:Input value="{headerLineItems>Quantity}" />
+							</v:template>
+						</v:Column>
+						<v:Column width="9rem" hAlign="End">
+							<m:Label text="PO Unit" />
+							<v:template>
+								<m:Input value="{path:'headerLineItems>POUnit',formatter:'.formatter.formatterAmount'}" wrapping="true" />
+							</v:template>
+						</v:Column>
+						<v:Column width="10rem">
+							<m:Label text="Tax Code" />
+							<v:template>
+								<m:Input value="{path:'headerLineItems>TaxCode', formatter:'.formatter.getDataNullValue'}" wrapping="true"/>
+							</v:template>
+						</v:Column>
+						<v:Column width="10rem">
+							<m:Label text="Item Amount" />
+							<v:template>
+								<m:Input value="{path:'headerLineItems>ItemAmount', formatter:'.formatter.getDataNullValue'}" wrapping="true" />
+							</v:template>
+						</v:Column>
+					</v:columns>
+				</v:Table>
+
+       			<v:Table rows="{headerLineItems>/value/TO_LINEITEM}" visible="false"
+					selectionMode="MultiToggle" paste="onPaste1" id="tablerowvisible1" ariaLabelledBy="title">
+					<v:extension>
+						<m:OverflowToolbar style="Clear">
+							<m:Title  text="Products"/>
+						</m:OverflowToolbar>
+					</v:extension>
+					<v:columns>
+						<v:Column width="11rem">
+							<m:Label text="ITEMDESCRIPTION" />
+							<v:template>
+								<m:Input value="{headerLineItems>DESCRIPTION}" liveChange="Ondescription" id="DESCRIPTION"/>
+							</v:template>
+						</v:Column>
+						<v:Column width="11rem">
+							<m:Label text="NETAMOUNT" />
+							<v:template>
+								<m:Input value="{headerLineItems>NETAMOUNT}" liveChange="Ondescription" id="NETAMOUNT" type="Number"/>
+							</v:template>
+						</v:Column>
+						<v:Column width="6rem" hAlign="End">
+							<m:Label text="QUANTITY" />
+							<v:template>
+								<m:Input value="{headerLineItems>QUANTITY}" liveChange="Ondescription" id="QUANTITY" type="Number"/>
+							</v:template>
+						</v:Column>
+						<v:Column width="9rem">
+							<m:Label text="Unit Of Measure" />
+							<v:template>
+								<m:Input value="{headerLineItems>UNITOFMEASURE}" />
+							</v:template>
+						</v:Column>
+						<v:Column width="9rem">
+							<m:Label text="Unit Price" />
+							<v:template>
+									<m:Input value="{headerLineItems>UNITPRICE}" liveChange="Ondescription" id="UNITPRICE" type="Number"/>
+							</v:template>
+						</v:Column>
+					</v:columns>
+				</v:Table>
+
+				<m:PDFViewer id="pdfViewer" isTrustedSource="true" source="{atfile>/Source}" title="{atfile>/Title}" 
+					class="sapUiTinyMarginTopBottom" width="100%" height="500px" visible="false"/>
+			</m:VBox>
+		</semantic:content>
+
+		<semantic:closeAction>
+      		<semantic:CloseAction id="closeColumn" press=".onCloseDetailPress"/>
+    	</semantic:closeAction>
+
+		<semantic:fullScreenAction>
+            <semantic:FullScreenAction id="enterFullScreen" press=".toggleFullScreen"
+                visible="{= !${device>/system/phone} &amp;&amp; !${appView>/actionButtonsInfo/midColumn/fullScreen}}"/>
+        </semantic:fullScreenAction>
+
+        <semantic:exitFullScreenAction>
+            <semantic:ExitFullScreenAction id="exitFullScreen" press=".toggleFullScreen"
+                visible="{= !${device>/system/phone} &amp;&amp; ${appView>/actionButtonsInfo/midColumn/fullScreen}}"/>
+        </semantic:exitFullScreenAction>
+
+		<semantic:customShareActions>
+			<m:Button icon="sap-icon://pdf-attachment" text="" id="pdfviewr" press="onGeneratePDFPress"/>
+		</semantic:customShareActions>
+
+		<!-- <semantic:positiveAction>
+			<semantic:PositiveAction text="Approve" press="OnApprove" id="savebtn"/>
+		</semantic:positiveAction>
+
+		<semantic:negativeAction>
+			<semantic:NegativeAction text="Reject" press="OnReject" id="reject"/>
+		</semantic:negativeAction> -->
+
+		<semantic:footerCustomActions>
+			<m:Button text="Submit" type="Emphasized"  id="deleteaction" visible="true"/>
+		</semantic:footerCustomActions>
+	</semantic:SemanticPage>
+
+</mvc:View>

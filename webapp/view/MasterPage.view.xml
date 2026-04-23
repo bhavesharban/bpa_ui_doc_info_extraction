@@ -1,0 +1,68 @@
+<mvc:View controllerName="com.ibs.docinfoextraction.controller.MasterPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.unified"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form" 
+    displayBlock="true">
+     <Page id="page" title="{i18n>title}" titleAlignment="Center">
+        <Table id="idProductsTable"
+		inset="false"
+		keyboardMode="Navigation"
+		items="{DocumentDetails>/value}">
+		<infoToolbar>
+			<OverflowToolbar>
+			<Title text="Documents({= ${DocumentDetails>/value}.length})"/>
+			<ToolbarSpacer/>
+			<Button text="Refresh" type="Default" press="fetchAllAttachments"/>
+				<Button text="Create" type="Emphasized" press="onUploadFile"></Button>
+				<!-- <Button text="Navigation" type="Default" press="onNav"></Button> -->
+			</OverflowToolbar>
+		</infoToolbar>
+		<columns>
+			<Column id="netCol"
+				width="12em"
+                hAlign="Center">
+				<Text id="netText" text=" File Id" />
+			</Column>
+			<Column
+				minScreenWidth="Tablet"
+				demandPopin="true"
+                hAlign="Center">
+				<Text text="File Name" />
+			</Column>	
+			<Column
+				minScreenWidth="Tablet"
+				demandPopin="true"
+                hAlign="Center">
+				<Text text="Upload Date" />
+			</Column>	
+			<Column
+				minScreenWidth="Desktop"
+				demandPopin="true"
+				hAlign="Center">
+				<Text text="Status" />
+			</Column>
+			
+		</columns>
+		<items>
+			<ColumnListItem type="Navigation" press="onRowSelection">
+				<cells>
+					<ObjectIdentifier
+						title="{DocumentDetails>id}"/>
+					<Text
+						text="{DocumentDetails>fileName}" />
+					<Text
+						text="{path : 'DocumentDetails>created', formatter : '.formatter.getFormattedDate'}" />
+					<!-- <Text
+						text="Done" /> -->
+					<ObjectStatus text="{DocumentDetails>status}" inverted="true"
+                            state="{path:'DocumentDetails>status', formatter:'.formatter.getState'}"/>
+					
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+    </Page>
+</mvc:View>

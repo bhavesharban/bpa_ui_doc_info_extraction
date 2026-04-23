@@ -1,0 +1,153 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "com.ibs.docinfoextraction",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.17.3",
+      "toolsId": "747a1625-c0a8-4807-ab0a-74862e004e1f"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/po-invoice/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "vendor_creation-display": {
+          "semanticObject": "vendor_creation",
+          "action": "display",
+          "title": "{{title}}",
+          "subTitle": "{{subTitle}}",
+          "icon": "sap-icon://vds-file",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.134.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.ibs.docinfoextraction.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "layout",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.ibs.docinfoextraction.view",
+        "async": true,
+        "viewPath": "com.ibs.docinfoextraction.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMasterPage",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMasterPage"
+          ]
+        },
+        {
+          "name": "DetailPage",
+          "pattern": "detail/:docId:",
+          "target": [
+            "TargetMasterPage",
+            "TargetDetailPage"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMasterPage": {
+          "id": "MasterPage",
+          "name": "MasterPage",
+          "viewLevel": 1
+        },
+        "TargetDetailPage": {
+          "id": "DetailPage",
+          "name": "DetailPage",
+          "controlAggregation": "midColumnPages",
+          "clearControlAggregation": false,
+          "viewLevel": 1
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.ibs.docinfoextraction.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "comibsdocinfoextraction"
+  }
+}
